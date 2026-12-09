@@ -1,0 +1,22 @@
+enable
+configure terminal
+hostname SW1
+vlan 10
+ name VLAN10
+exit
+vlan 20
+ name VLAN20
+exit
+interface range fastEthernet0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+exit
+interface range fastEthernet0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+exit
+interface gigabitEthernet0/1
+ switchport mode trunk
+exit
+end
+write memory

@@ -1,0 +1,29 @@
+EXP 02 - WIRED LAN + WIRELESS (SSID "CNLAB")
+
+PLACE DEVICES
+ 1. Switches > 2960             -> Switch0 (SW1.txt is optional, sets hostname only)
+ 2. End Devices > PC x3         -> PC0, PC1, PC2
+ 3. Network Devices > Wireless Devices > AccessPoint-PT -> Access Point0
+ 4. End Devices > Laptop x2     -> Laptop0, Laptop1
+
+PUT WIRELESS CARDS IN THE LAPTOPS (do for Laptop0 and Laptop1)
+ 5. Click Laptop > Physical tab > press the power button (light turns off).
+ 6. Drag the existing card (PT-LAPTOP-NM-1CFE) out of the slot back to the module list.
+ 7. Drag WPC300N into the empty slot. Press power button again (on).
+
+CABLES (Copper Straight-Through)
+ 8. PC0 FastEthernet0 -> Switch0 FastEthernet0/1
+ 9. PC1 FastEthernet0 -> Switch0 FastEthernet0/2
+10. PC2 FastEthernet0 -> Switch0 FastEthernet0/3
+11. Access Point0 Port 0 -> Switch0 FastEthernet0/4
+   (Laptops connect by radio - no cable.)
+
+CONFIGURE
+12. Access Point0 > Config tab > Port 1 > SSID: CNLAB  (Authentication: Disabled)
+13. Each laptop > Config tab > Wireless0 > SSID: CNLAB, then set Static IP from
+    02_pc_ip_table.txt. A dotted wireless line to the AP appears in a few seconds.
+14. Set PC IPs from 02_pc_ip_table.txt.
+
+CHECK
+15. PC0 Command Prompt: ping 192.168.1.2, ping 192.168.1.4 (laptop over wireless)
+16. Laptop0 Command Prompt: ping 192.168.1.5

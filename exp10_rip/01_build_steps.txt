@@ -1,0 +1,32 @@
+EXP 10 - RIP VERSION 2 (no auto-summary) (3 routers in a line)
+
+PLACE DEVICES
+ 1. Routers  > 2911  x3   -> Router0 (R1.txt), Router1 (R2.txt), Router2 (R3.txt)
+ 2. Switches > 2960  x3   -> Switch0, Switch1, Switch2   (no config needed)
+ 3. End Devices > PC x3   -> PC0, PC1, PC2
+
+CABLES
+ 4. PC0 FastEthernet0          -> Switch0 FastEthernet0/1        Copper Straight-Through
+ 5. PC1 FastEthernet0          -> Switch1 FastEthernet0/1        Copper Straight-Through
+ 6. PC2 FastEthernet0          -> Switch2 FastEthernet0/1        Copper Straight-Through
+ 7. Router0 GigabitEthernet0/0 -> Switch0 GigabitEthernet0/1     Copper Straight-Through
+ 8. Router1 GigabitEthernet0/0 -> Switch1 GigabitEthernet0/1     Copper Straight-Through
+ 9. Router2 GigabitEthernet0/0 -> Switch2 GigabitEthernet0/1     Copper Straight-Through
+10. Router0 GigabitEthernet0/1 -> Router1 GigabitEthernet0/1     Copper Cross-Over  (10.0.0.0/30)
+11. Router1 GigabitEthernet0/2 -> Router2 GigabitEthernet0/1     Copper Cross-Over  (10.0.0.4/30)
+
+ADDRESSING
+ Router  Gi0/0 (LAN)        Gi0/1            Gi0/2
+ R1      192.168.1.1/24     10.0.0.1/30      -
+ R2      192.168.2.1/24     10.0.0.2/30      10.0.0.5/30
+ R3      192.168.3.1/24     10.0.0.6/30      -
+
+CONFIGURE
+12. Paste R1.txt into Router0, R2.txt into Router1, R3.txt into Router2.
+13. Set PC IPs from 02_pc_ip_table.txt.
+
+CHECK (wait ~40 s for routes to converge)
+14. Any router: show ip protocols   -> RIP version 2, auto-summary disabled
+15. Any router: show ip route       -> other LANs marked R
+16. PC0 Command Prompt: ping 192.168.3.2   and   tracert 192.168.3.2
+    (first 1-2 pings may time out while ARP resolves; then replies)

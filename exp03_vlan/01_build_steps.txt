@@ -1,0 +1,25 @@
+EXP 03 - VLAN + ROUTER-ON-A-STICK (Inter-VLAN routing)
+
+PLACE DEVICES
+ 1. Routers  > 2911          -> Router0  (config: R1.txt)
+ 2. Switches > 2960          -> Switch0  (config: SW1.txt)
+ 3. End Devices > PC  x4     -> PC0, PC1, PC2, PC3
+
+CABLES (all Copper Straight-Through)
+ 4. PC0  FastEthernet0  ->  Switch0 FastEthernet0/1   (VLAN 10)
+ 5. PC1  FastEthernet0  ->  Switch0 FastEthernet0/2   (VLAN 10)
+ 6. PC2  FastEthernet0  ->  Switch0 FastEthernet0/3   (VLAN 20)
+ 7. PC3  FastEthernet0  ->  Switch0 FastEthernet0/4   (VLAN 20)
+ 8. Switch0 GigabitEthernet0/1  ->  Router0 GigabitEthernet0/0   (trunk)
+
+CONFIGURE
+ 9. Paste SW1.txt into Switch0 CLI.
+10. Paste R1.txt into Router0 CLI.
+11. Set PC IPs from 02_pc_ip_table.txt.
+
+CHECK (wait ~30 s for link lights to go green)
+12. Switch0:  show vlan brief          -> Fa0/1-2 in VLAN 10, Fa0/3-4 in VLAN 20
+              show interfaces trunk     -> Gi0/1 trunking
+13. Router0:  show ip interface brief  -> Gi0/0, Gi0/0.10, Gi0/0.20 up/up
+14. PC0 Command Prompt: ping 192.168.10.3   (same VLAN)
+                        ping 192.168.20.2   (other VLAN, via router; first ping may time out)
